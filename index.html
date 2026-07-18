@@ -1,0 +1,1010 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;700;900&display=swap');
+:root{--blue:#0059ff;--teal:#8EC9C3;--sage:#7F9982;--gold:#D9B35F;--cream:#f2e6ca;--brown:#5B4636;--mag:#ff00c8;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Cormorant Garamond',serif;overflow-x:hidden;}
+
+/* ═══ PRELOADER ═══ */
+#pre{position:fixed;inset:0;z-index:999;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.3,1);}
+#pre.done{transform:translateY(-101%);}
+.pre-logo{width:min(150px,30vw);opacity:0;transform:scale(.9);animation:preIn 1s .1s cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes preIn{to{opacity:1;transform:scale(1)}}
+.pre-logo.zoomOut{animation:logoZoomOut 1s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes logoZoomOut{0%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(9)}100%{opacity:0;transform:scale(14)}}
+.pre-info{display:flex;flex-direction:column;align-items:center;gap:.6rem;}
+.pre-info.fadeOut,.pre-line.fadeOut{animation:fadeOutQuick .35s ease forwards;}
+@keyframes fadeOutQuick{to{opacity:0}}
+.pre-pct{font-family:'Montserrat',sans-serif;font-weight:300;font-size:.85rem;letter-spacing:.24em;color:var(--cream);font-variant-numeric:tabular-nums;opacity:0;animation:fu .6s .3s ease forwards;}
+.pre-line{width:1px;height:26px;background:rgba(242,230,202,.32);opacity:0;animation:fu .6s .45s ease forwards;}
+.lg-c-wrap{transform-box:fill-box;clip-path:inset(0 100% 0 0);animation:cDraw 1.1s .1s cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes cDraw{to{clip-path:inset(0 0% 0 0)}}
+.lg-bird{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.7);animation:birdPop .6s 1.15s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes birdPop{to{opacity:1;transform:scale(1)}}
+.pre-tag{margin-top:.3rem;max-width:90vw;white-space:nowrap;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:.02em;color:var(--cream);opacity:0;transition:opacity .7s ease;}
+.pre-tag.show{opacity:.85;}
+
+/* NAV — logo mark + wordmark left, links center, language dropdown right */
+nav{position:fixed;top:0;width:100%;z-index:299;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.85rem 2.5rem;transition:background .4s;}
+nav.sc{background:rgba(0,89,255,.97);backdrop-filter:blur(10px);}
+.nv-left{justify-self:start;}
+.nl-wrap{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.nl-logo{width:30px;height:auto;opacity:.9;transition:opacity .3s;}
+.nl-wrap:hover .nl-logo{opacity:1;}
+.nl{font-family:'Montserrat',sans-serif;font-size:1.02rem;font-weight:900;letter-spacing:.06em;color:var(--cream);text-transform:uppercase;transition:color .3s;}
+.nl-wrap:hover .nl{color:var(--gold);}
+.nl .hw{display:inline-block;transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .25s;}
+.nl .hw:hover{transform:scale(1.14);color:var(--mag);}
+.nv{justify-self:center;display:flex;align-items:center;gap:2.2rem;list-style:none;}
+.nv a{position:relative;color:rgba(242,230,202,.82);text-decoration:none;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:color .3s;}
+.nv a::after{content:'';position:absolute;left:0;bottom:-.4rem;width:0;height:1px;background:var(--mag);transition:width .4s cubic-bezier(.16,1,.3,1);}
+.nv a:hover{color:var(--cream);}
+.nv a:hover::after{width:100%;}
+.nv a.cta{background:var(--gold);color:var(--brown);padding:.42rem 1.05rem;border-radius:2px;}
+.nv a.cta::after{display:none;}
+.nv a.cta:hover{background:var(--mag);color:var(--cream);}
+.nv-right{justify-self:end;display:flex;align-items:center;}
+
+/* Language dropdown */
+.lang-dd{position:relative;}
+.lang-btn-main{background:none;border:1px solid rgba(242,230,202,.25);cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,230,202,.75);padding:.42rem .85rem;display:flex;align-items:center;gap:.45rem;transition:border-color .3s,color .3s;}
+.lang-btn-main:hover{border-color:var(--gold);color:var(--gold);}
+.dd-arrow{font-size:.6rem;transition:transform .3s;display:inline-block;}
+.lang-dd.open .dd-arrow{transform:rotate(180deg);}
+.lang-menu{position:absolute;top:calc(100% + .6rem);right:0;background:var(--cream);border:1px solid rgba(91,70,54,.15);min-width:150px;display:none;flex-direction:column;z-index:50;box-shadow:0 14px 34px rgba(0,0,0,.25);}
+.lang-dd.open .lang-menu{display:flex;}
+.lm-item{background:none;border:none;text-align:left;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.56rem;letter-spacing:.1em;color:rgba(91,70,54,.75);padding:.68rem .95rem;transition:background .25s,color .25s;}
+.lm-item:hover{background:rgba(91,70,54,.08);color:var(--blue);}
+.lm-item.act{color:var(--blue);}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;background:var(--blue);display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative;padding:6.5rem 3rem 5rem;}
+.dc{position:absolute;border-radius:50%;pointer-events:none;}
+.dc1{width:310px;height:310px;background:var(--mag);opacity:.12;top:-70px;right:-50px;animation:f1 8s ease-in-out infinite;}
+.dc2{width:150px;height:150px;background:var(--cream);opacity:.14;bottom:12%;left:4%;animation:f2 10s ease-in-out infinite;}
+.dc3{width:72px;height:72px;background:var(--mag);opacity:.16;top:30%;right:16%;animation:f1 6.5s ease-in-out infinite 1.1s;}
+@keyframes f1{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes f2{0%,100%{transform:scale(1)}50%{transform:scale(1.07) translateY(16px)}}
+.h-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem;}
+.h-ey{font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;opacity:0;animation:fu .7s .1s ease forwards;}
+.h-co{font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.42em;color:rgba(242,230,202,.3);opacity:0;animation:fu .7s .2s ease forwards;}
+
+.h-zh2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1rem,2vw,1.4rem);letter-spacing:.2em;color:rgba(242,230,202,.5);margin-bottom:.6rem;opacity:0;animation:fu .7s .28s ease forwards;}
+
+.hn{line-height:.88;padding-bottom:.08em;text-align:left;margin-left:clamp(1.5rem,4vw,3rem);}
+.hn.ac{margin-left:calc(clamp(1.2rem,5vw,3.5rem) + clamp(1.5rem,4vw,3rem));}
+.hn>span{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(3.6rem,10.5vw,9.5rem);letter-spacing:-.04em;color:var(--cream);clip-path:inset(0 0 100% 0);animation:cu .9s cubic-bezier(.16,1,.3,1) forwards;}
+.hn.ac>span{color:var(--mag);animation:cu .9s .15s cubic-bezier(.16,1,.3,1) forwards;}
+.hn .hw{display:inline-block;transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .25s;cursor:default;}
+.hn .hw:hover{transform:scale(1.06);color:var(--gold);}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.h-slogan{margin-top:6.5rem;text-align:center;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:300;font-size:clamp(.85rem,1.8vw,1.35rem);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,230,202,.85);animation:floatY 5s ease-in-out infinite;}
+.h-slogan .hw{display:inline-block;opacity:0;transform:translateY(10px);transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .28s;cursor:default;}
+.h-slogan.show .hw{animation:wordIn .7s ease forwards;}
+@keyframes wordIn{to{opacity:1;transform:translateY(0)}}
+.h-slogan .hw:nth-child(1){animation-delay:.05s;}
+.h-slogan .hw:nth-child(2){animation-delay:.22s;}
+.h-slogan .hw:nth-child(3){animation-delay:.39s;}
+.h-slogan .hw:nth-child(4){animation-delay:.56s;}
+.h-slogan .hw:nth-child(5){animation-delay:.73s;}
+.h-slogan .hw:nth-child(6){animation-delay:.9s;}
+.h-slogan .hw:nth-child(7){animation-delay:1.07s;}
+.h-slogan .hw:hover{transform:scale(1.18) translateY(0);color:var(--gold);}
+
+.h-sc{position:absolute;bottom:2.5rem;right:3rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fu 1s .9s ease forwards;}
+.h-sl{width:1px;height:55px;background:linear-gradient(to bottom,var(--cream),transparent);}
+.h-st{font-family:'Montserrat',sans-serif;font-size:.4rem;letter-spacing:.35em;color:rgba(242,230,202,.25);text-transform:uppercase;}
+@keyframes cu{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0% 0)}}
+@keyframes fu{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ═══ SECTION HEAD SYSTEM ═══ */
+.sw{max-width:1200px;margin:0 auto;padding:0 3rem;}
+.sh{margin-bottom:4rem;}
+.sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;}
+.sh-lbl{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;}
+.sh-co{font-family:'Montserrat',sans-serif;font-size:.46rem;letter-spacing:.15em;opacity:.3;}
+.sh-rw{height:1px;width:0;margin-bottom:2.6rem;transition:width 1.3s cubic-bezier(.16,1,.3,1);}
+.sh.vis .sh-rw{width:100%;}
+.sh-t{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(2.8rem,6.5vw,5.6rem);line-height:1;letter-spacing:-.025em;}
+.tl{display:block;overflow:hidden;padding-top:.15em;margin-top:-.15em;padding-bottom:.06em;}
+.tl>span{display:block;clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.16,1,.3,1);}
+.tl:nth-child(2)>span{transition-delay:.13s;}
+.sh.vis .tl>span{clip-path:inset(0 0 0% 0);}
+.tl.it>span{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;}
+
+/* ═══ ABOUT ═══ */
+#about{background:var(--cream);padding:7rem 0;overflow:hidden;position:relative;}
+#about::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,var(--blue),var(--cream));pointer-events:none;z-index:1;}
+.ab-gh{position:absolute;bottom:2%;right:-2%;font-family:'Montserrat',sans-serif;font-weight:900;font-size:16vw;color:rgba(91,70,54,.05);pointer-events:none;user-select:none;letter-spacing:-.05em;}
+#about .sh-lbl{color:var(--gold);}
+#about .sh-co{color:var(--brown);opacity:.5;}
+#about .sh-rw{background:rgba(91,70,54,.16);}
+#about .sh-t{color:var(--brown);}
+#about .tl.it>span{color:var(--gold);}
+.abg{display:grid;grid-template-columns:1fr 1.9fr;gap:5rem;align-items:start;}
+.pa{width:100%;aspect-ratio:3/4;border:2px solid rgba(217,179,95,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;cursor:default;overflow:hidden;position:relative;background:rgba(91,70,54,.05);transition:border-color .3s;}
+body.edit-mode .pa{cursor:pointer;}
+.pa:hover{border-color:var(--gold);}.pa:hover .ph-ht{opacity:1;}
+.pa-img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;}
+.ph-ic{font-size:1.8rem;opacity:.18;color:var(--brown);}
+.ph-lb{font-family:'Montserrat',sans-serif;font-size:.46rem;letter-spacing:.25em;color:rgba(91,70,54,.42);text-transform:uppercase;text-align:center;}
+.ph-ht{position:absolute;inset:0;background:rgba(217,179,95,.25);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.22em;color:var(--brown);text-transform:uppercase;}
+.ab-bd{font-size:1.1rem;line-height:2.3;color:rgba(91,70,54,.82);font-weight:300;}
+.ab-meta{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(91,70,54,.15);}
+.aml{font-family:'Montserrat',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:.28rem;}
+.amv{font-size:.92rem;font-weight:300;color:rgba(91,70,54,.65);white-space:pre-line;line-height:1.85;}
+
+/* ═══ WORKS ═══ */
+#works{background:var(--blue);padding:7rem 0;overflow:hidden;position:relative;}
+#works::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,var(--cream),var(--blue));pointer-events:none;z-index:1;}
+.wk-gh{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Montserrat',sans-serif;font-weight:900;font-size:22vw;color:rgba(255,255,255,.03);pointer-events:none;user-select:none;letter-spacing:-.05em;}
+#works .sh-lbl{color:var(--teal);}
+#works .sh-co{color:var(--cream);}
+#works .sh-rw{background:rgba(242,230,202,.13);}
+#works .sh-t{color:var(--cream);}
+#works .tl.it>span{color:var(--gold);}
+.wi{display:grid;grid-template-columns:5rem 1fr auto;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid rgba(242,230,202,.1);cursor:pointer;position:relative;overflow:hidden;transition:padding-left .38s cubic-bezier(.16,1,.3,1);}
+.wi::before{content:'';position:absolute;inset:0;background:var(--mag);transform:translateX(-101%);transition:transform .38s cubic-bezier(.16,1,.3,1);z-index:0;}
+.wi:hover::before{transform:translateX(0);}
+.wi:hover{padding-left:1.5rem;}
+.wi>*{position:relative;z-index:1;}
+.wn{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:900;color:rgba(242,230,202,.08);letter-spacing:-.03em;transition:color .3s;}
+.wi:hover .wn{color:rgba(242,230,202,.28);}
+.wt{font-size:1.45rem;font-weight:300;letter-spacing:.04em;color:var(--cream);margin-bottom:.35rem;}
+.wd{font-size:.88rem;color:rgba(242,230,202,.46);font-style:italic;}
+.wg{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:.2em;color:var(--mag);border:1px solid rgba(255,0,200,.35);padding:.3rem .7rem;text-transform:uppercase;white-space:nowrap;background:none;transition:all .3s;}
+.wi:hover .wg{color:var(--blue);border-color:var(--cream);background:var(--cream);}
+.wa{font-size:1.5rem;color:rgba(242,230,202,.2);transition:transform .35s,color .35s;}
+.wi:hover .wa{color:var(--cream);transform:translateX(6px);}
+
+/* ═══ ART ═══ */
+#art{background:linear-gradient(150deg,#9ED8CC 0%,var(--teal) 25%,#5B4636 50%,var(--teal) 75%,#6B9C92 100%);background-size:220% 220%;animation:artBreathe 28s ease-in-out infinite;padding:7rem 0;overflow:hidden;position:relative;}
+@keyframes artBreathe{0%,100%{background-position:0% 0%;}50%{background-position:100% 100%;}}
+@property --mx{syntax:'<percentage>';inherits:true;initial-value:50%;}
+@property --my{syntax:'<percentage>';inherits:true;initial-value:50%;}
+.art-shimmer{position:absolute;inset:-10%;pointer-events:none;z-index:0;background-image:repeating-linear-gradient(100deg,transparent 0px,rgba(242,230,202,.08) 70px,transparent 140px,rgba(242,230,202,.05) 210px,transparent 280px);background-size:300% 300%;mix-blend-mode:screen;filter:blur(14px);animation:waveDrift 24s linear infinite;}
+@keyframes waveDrift{0%{background-position:0% 0%;}100%{background-position:-140% 55%;}}
+.art-water{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,230,202,.42) 0%,rgba(242,230,202,.16) 20%,transparent 46%);transition:--mx .55s cubic-bezier(.16,1,.3,1),--my .55s cubic-bezier(.16,1,.3,1);}
+#art .sw{position:relative;z-index:1;}
+#art::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,var(--blue),var(--teal));pointer-events:none;z-index:1;}
+#art .sh-lbl{color:rgba(91,70,54,.6);}
+#art .sh-co{color:var(--brown);}
+#art .sh-rw{background:rgba(91,70,54,.18);}
+#art .sh-t{color:var(--brown);}
+#art .tl.it>span{color:var(--blue);}
+.art-scroll{display:flex;gap:1.6rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.5rem .2rem 1.5rem;-webkit-overflow-scrolling:touch;}
+.art-scroll::-webkit-scrollbar{height:5px;}
+.art-scroll::-webkit-scrollbar-track{background:rgba(91,70,54,.08);}
+.art-scroll::-webkit-scrollbar-thumb{background:rgba(91,70,54,.3);border-radius:3px;}
+.art-card{flex:0 0 auto;width:min(320px,72vw);scroll-snap-align:start;}
+.ac-frame{width:100%;aspect-ratio:4/3;background:var(--cream);padding:11px;box-sizing:border-box;border:1px solid rgba(91,70,54,.15);box-shadow:0 12px 28px rgba(0,0,0,.18);cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1);position:relative;}
+.ac-frame:hover{transform:translateY(-5px);}
+.ac-img-wrap{width:100%;height:100%;background:var(--blue);position:relative;overflow:hidden;}
+.ac-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;}
+.ac-ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;opacity:.18;color:var(--cream);}
+.ac-cover-btn{display:none;position:absolute;bottom:20px;right:20px;width:28px;height:28px;border-radius:50%;background:rgba(242,230,202,.92);border:none;align-items:center;justify-content:center;font-size:.75rem;color:var(--brown);cursor:pointer;opacity:0;transition:opacity .25s;z-index:3;}
+body.edit-mode .ac-cover-btn{display:flex;}
+.ac-frame:hover .ac-cover-btn{opacity:1;}
+.ac-plaque{margin-top:1rem;border:1px solid rgba(91,70,54,.22);padding:.9rem 1.1rem;background:rgba(242,230,202,.4);min-height:5.6rem;}
+.ac-plaque-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.06em;color:var(--brown);margin-bottom:.35rem;}
+.ac-plaque-meta{font-family:'Montserrat',sans-serif;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:#2F4A3C;margin-bottom:.55rem;}
+.ac-plaque-desc{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:.75rem;color:#2F4A3C;line-height:1.55;}
+
+/* ═══ CONTACT ═══ */
+#contact{background:var(--sage);padding:7rem 0;overflow:hidden;position:relative;}
+#contact::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,var(--teal),var(--sage));pointer-events:none;z-index:1;}
+#contact::after{content:'';position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(to bottom,transparent,var(--brown));pointer-events:none;z-index:1;}
+.ct-gh{position:absolute;left:-3%;top:50%;transform:translateY(-50%);font-family:'Montserrat',sans-serif;font-weight:900;font-size:22vw;color:rgba(242,230,202,.07);pointer-events:none;user-select:none;white-space:nowrap;}
+.ct-iw{max-width:780px;margin:0 auto;padding:0 3rem;position:relative;z-index:1;}
+#contact .sh-lbl{color:rgba(91,70,54,.5);}
+#contact .sh-co{color:var(--brown);}
+#contact .sh-rw{background:rgba(91,70,54,.18);}
+#contact .sh-t{color:var(--brown);}
+#contact .tl.it>span{color:var(--blue);}
+.cq{font-size:1.38rem;font-weight:300;font-style:italic;color:var(--brown);line-height:1.9;margin-bottom:3rem;border-left:4px solid var(--blue);padding-left:1.5rem;}
+.cem{display:inline-block;background:var(--blue);color:var(--cream);font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;padding:1rem 2.5rem;transition:background .3s,transform .25s;}
+.cem:hover{background:var(--brown);transform:translateY(-2px);}
+
+footer{background:var(--brown);padding:1.8rem 3rem;display:flex;justify-content:space-between;align-items:center;font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:.2em;color:rgba(242,230,202,.36);}
+.ft-lg{width:46px;opacity:.7;}
+
+/* ═══ MODAL ═══ */
+.mo{position:fixed;inset:0;z-index:500;background:var(--cream);display:none;overflow-y:auto;padding:6rem 2rem 4rem;}
+.mo.open{display:block;}
+#artModal{background:linear-gradient(155deg,#DCE3E6 0%,#8FA1AC 22%,#f2e6ca 45%,#5C6B76 62%,#DCE3E6 100%);background-size:240% 240%;animation:indigoBreathe 60s ease-in-out infinite;}
+@keyframes indigoBreathe{0%,100%{background-position:0% 0%;}50%{background-position:100% 100%;}}
+.am-shimmer{position:absolute;inset:-10%;pointer-events:none;z-index:0;background-image:repeating-linear-gradient(105deg,transparent 0px,rgba(92,107,118,.06) 90px,transparent 180px,rgba(242,230,202,.05) 270px,transparent 360px);background-size:300% 300%;filter:blur(20px);animation:waveDrift 48s linear infinite;}
+.mb{position:relative;z-index:1;}
+#artModal .am-top-controls{position:fixed;top:3rem;right:3rem;display:flex;align-items:center;gap:.9rem;z-index:501;}
+.am-mute-btn2.muted{border-color:var(--blue);color:var(--blue);}
+.am-music-upload{display:none;margin-top:1.4rem;text-align:center;font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(91,70,54,.55);border:1px dashed rgba(91,70,54,.3);padding:.7rem;cursor:pointer;transition:border-color .3s,color .3s;}
+.am-music-upload:hover{border-color:var(--blue);color:var(--blue);}
+body.edit-mode .am-music-upload{display:block;}
+.am-music-link{display:none;margin-top:.9rem;max-width:340px;margin-left:auto;margin-right:auto;}
+body.edit-mode .am-music-link{display:block;}
+.am-link-display{display:none;margin-top:1rem;text-align:center;font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);text-decoration:none;border:1px solid var(--blue);padding:.8rem;transition:background .3s,color .3s;}
+.am-link-display:hover{background:var(--blue);color:var(--cream);}
+.am-link-thumb{width:100%;max-width:320px;display:block;margin:0 auto .7rem;border:2px solid var(--brown);}
+.mb{max-width:920px;margin:0 auto;animation:mfu .45s ease forwards;}
+@keyframes mfu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mc{position:fixed;top:3rem;right:3rem;background:var(--blue);border:none;cursor:pointer;color:var(--cream);font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;padding:.5rem 1.2rem;z-index:501;transition:background .3s;}
+.mc:hover{background:var(--mag);}
+.mn{font-family:'Montserrat',sans-serif;font-size:.52rem;letter-spacing:.35em;color:var(--blue);margin-bottom:.5rem;}
+.mt{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:-.02em;color:var(--brown);margin-bottom:.5rem;line-height:.95;}
+.mi{font-style:italic;color:var(--sage);font-size:1.05rem;margin-bottom:.5rem;}
+.mg{font-family:'Montserrat',sans-serif;font-size:.46rem;letter-spacing:.2em;color:var(--cream);background:var(--blue);padding:.28rem .7rem;text-transform:uppercase;display:inline-block;margin-bottom:2.5rem;}
+.mdv{border:none;border-top:1px solid rgba(91,70,54,.12);margin:2rem 0;}
+.mds{font-size:1.08rem;line-height:2.1;color:var(--brown);font-weight:300;margin-bottom:2rem;max-width:680px;}
+.mmt{display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:2rem;}
+.mml{font-family:'Montserrat',sans-serif;font-size:.46rem;letter-spacing:.28em;color:var(--blue);text-transform:uppercase;margin-bottom:.28rem;}
+.mmv{font-size:1rem;font-weight:300;color:var(--brown);}
+.mss{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem;}
+.msl{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:.3em;color:rgba(91,70,54,.42);text-transform:uppercase;margin-bottom:1rem;}
+.uz{border:2px dashed rgba(91,70,54,.16);padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;cursor:pointer;transition:border-color .3s,background .3s;text-align:center;min-height:110px;}
+.uz:hover{border-color:var(--blue);background:rgba(0,89,255,.03);}
+.uz-ic{font-size:1.5rem;opacity:.15;color:var(--brown);}
+.uz-tx{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:.2em;color:rgba(91,70,54,.38);text-transform:uppercase;}
+audio{width:100%;margin-top:.6rem;accent-color:var(--blue);}
+.vi{width:100%;background:none;border:none;border-bottom:1px solid rgba(91,70,54,.15);color:var(--brown);font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.04em;padding:.5rem 0;outline:none;margin-bottom:.8rem;}
+.vi::placeholder{color:rgba(91,70,54,.28);}
+.vb{background:var(--blue);border:none;color:var(--cream);font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;padding:.42rem 1rem;cursor:pointer;transition:background .3s;margin-bottom:.8rem;display:block;}
+.vb:hover{background:var(--mag);}
+.vf{width:100%;aspect-ratio:16/9;border:none;display:none;}
+
+/* Art detail modal */
+.am-mode-toggle{display:flex;gap:.6rem;justify-content:center;margin-bottom:1.2rem;position:relative;z-index:3;opacity:0;pointer-events:none;transition:opacity .4s ease;}
+.am-gallery-wrap:hover .am-mode-toggle{opacity:1;pointer-events:auto;}
+.am-mode-btn{background:none;border:1px solid rgba(91,70,54,.3);color:rgba(91,70,54,.7);font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;padding:.45rem .9rem;cursor:pointer;transition:all .3s;}
+.am-mode-btn:hover{border-color:var(--blue);color:var(--blue);}
+.am-mode-btn.active{background:var(--blue);border-color:var(--blue);color:var(--cream);}
+.am-gallery{position:relative;width:100%;max-width:580px;margin:1rem auto 0;min-height:380px;z-index:1;}
+.am-gallery.mode-grid{display:flex;flex-wrap:wrap;gap:1.3rem;max-width:none;min-height:auto;justify-content:center;}
+.am-item{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.55rem;opacity:0;transform:scale(.94) translateY(14px);transition:opacity 1.6s cubic-bezier(.16,1,.3,1),transform 1.6s cubic-bezier(.16,1,.3,1);pointer-events:none;}
+.am-item.spot{opacity:1;transform:scale(1) translateY(0);pointer-events:auto;z-index:2;}
+.am-gallery.mode-grid .am-item{position:static;opacity:1;transform:none;pointer-events:auto;width:220px;}
+.am-slot{width:100%;aspect-ratio:16/10;min-width:140px;min-height:105px;border:2px dashed rgba(91,70,54,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;background:rgba(91,70,54,.03);transition:border-color .3s;}
+.am-gallery.mode-grid .am-slot{aspect-ratio:4/3;width:220px;}
+.am-slot:hover{border-color:var(--blue);overflow:auto;resize:both;cursor:nwse-resize;z-index:2;}
+.am-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;}
+.am-slot .am-ico{font-size:1.6rem;opacity:.2;color:var(--brown);}
+.am-slot-title{position:relative;cursor:help;font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);text-align:center;border-top:1px solid rgba(91,70,54,.2);padding-top:.5rem;}
+.am-slot-desc{max-height:0;overflow:hidden;opacity:0;width:min(100%,360px);margin:0 auto;background:var(--brown);color:var(--cream);text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:max-height 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s ease,padding 1.1s cubic-bezier(.16,1,.3,1);}
+.am-slot-title:hover .am-slot-desc,.am-slot-title.auto-show .am-slot-desc{max-height:220px;opacity:1;padding:1rem 1.15rem;margin-top:.7rem;}
+.am-slot-desc-cn{font-family:'Cormorant Garamond',serif;font-size:.78rem;line-height:1.7;margin-bottom:.5rem;letter-spacing:.03em;}
+.am-slot-desc-en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.68rem;line-height:1.55;color:rgba(242,230,202,.75);}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:700px){
+  nav{padding:.7rem 1rem;grid-template-columns:auto 1fr;row-gap:.6rem;}
+  .nv-left{grid-column:1;}
+  .nv-right{grid-column:2;}
+  .nv{grid-column:1/3;justify-self:center;gap:.9rem;order:3;}
+  .nv a{font-size:.5rem;}
+  .nv a.cta{padding:.32rem .8rem;}
+  .nl{font-size:.5rem;}
+  .nl-logo{width:22px;}
+  .sw,.ct-iw{padding:0 1.4rem;}
+  #hero{padding:8.5rem 1.5rem 4rem;}
+  .h-meta{flex-direction:column;align-items:flex-start;gap:.4rem;}
+  .h-slogan{font-size:clamp(1.15rem,4.4vw,1.6rem);margin-top:1.3rem;}
+  .abg{grid-template-columns:1fr;gap:2.5rem;}
+  .pa{max-width:220px;margin:0 auto;}
+  .art-card{width:78vw;}
+  .wi{grid-template-columns:3rem 1fr;}.wg,.wa{display:none;}
+  .mss{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:.4rem;text-align:center;}
+  .mc{top:2rem;right:1rem;}
+}
+</style>
+
+<!-- ═══ LOGO SVG — bold "C" (tightly centered), bird nested inside ═══ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="lgShape">
+      <g class="lg-c-wrap">
+        <text x="2" y="262" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="345" fill="var(--lgc1,#f2e6ca)" opacity="0.12">C</text>
+        <text x="16" y="252" font-family="'Cormorant Garamond',Georgia,serif" font-weight="700" font-size="320" fill="var(--lgc1,#f2e6ca)" opacity="0.27">C</text>
+      </g>
+      <g transform="translate(103,114) scale(0.32)">
+        <g class="lg-bird">
+          <polygon points="18,96 58,84 58,110" fill="var(--lgc1,#f2e6ca)"/>
+          <circle cx="106" cy="88" r="52" fill="var(--lgc1,#f2e6ca)"/>
+          <path d="M 62 120 Q 55 200 125 226 Q 200 250 232 190 Q 250 150 224 112 Q 190 70 130 82 Q 80 94 62 120 Z" fill="var(--lgc1,#f2e6ca)"/>
+          <path d="M 70 160 Q 85 226 150 232 Q 110 240 85 215 Q 63 192 70 160 Z" fill="var(--lgc2,#8EC9C3)"/>
+          <path d="M 78,180 Q 98,208 133,211" stroke="var(--lgc4,#D9B35F)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"/>
+          <circle cx="93" cy="76" r="6" fill="var(--lgc3,#ff00c8)"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<!-- ═══ PRELOADER ═══ -->
+<div id="pre">
+  <svg class="pre-logo" viewBox="-6 6 240 275" xmlns="http://www.w3.org/2000/svg" style="--lgc1:#f2e6ca;">
+    <use href="#lgShape"/>
+  </svg>
+  <div class="pre-line"></div>
+  <div class="pre-info">
+    <div class="pre-pct" id="prePct">0%</div>
+    <div class="pre-tag" id="preTag">Music and Art that speak across cultures</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mn">
+  <div class="nv-left">
+    <a href="#hero" class="nl-wrap">
+      <svg class="nl-logo" viewBox="-6 6 240 275" xmlns="http://www.w3.org/2000/svg" style="--lgc1:#f2e6ca;"><use href="#lgShape"/></svg>
+      <span class="nl" id="navName" data-k="nav-logo">CHONG LI TUNG</span>
+    </a>
+  </div>
+  <ul class="nv">
+    <li><a href="#about" data-k="nav-about">About</a></li>
+    <li><a href="#works" data-k="nav-works">Works</a></li>
+    <li><a href="#art" data-k="nav-art">Others</a></li>
+    <li><a href="#contact" class="cta" data-k="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nv-right">
+    <div class="lang-dd" id="langDD">
+      <button class="lang-btn-main" onclick="toggleLangDD()"><span id="langCode">EN</span><span class="dd-arrow">▾</span></button>
+      <div class="lang-menu">
+        <button class="lm-item act" onclick="setLang('en',this)">English</button>
+        <button class="lm-item" onclick="setLang('zh',this)">中文</button>
+        <button class="lm-item" onclick="setLang('ko',this)">한국어</button>
+        <button class="lm-item" onclick="setLang('ms',this)">Bahasa Melayu</button>
+        <button class="lm-item" onclick="setLang('ta',this)">தமிழ்</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="dc dc1"></div><div class="dc dc2"></div><div class="dc dc3"></div>
+  <div class="h-meta">
+    <span class="h-ey" data-k="hero-ey">Composer · Artist</span>
+    <span class="h-co">5.4164° N, 100.3327° E — Penang</span>
+  </div>
+  <p class="h-zh2">鍾佳彤</p>
+  <div class="hn"><span id="heroL1" data-k="hero-l1">CHONG</span></div>
+  <div class="hn ac"><span id="heroL2" data-k="hero-l2">LI TUNG</span></div>
+  <p class="h-slogan" id="heroTag" data-k="hero-tag">Music and Art that speak across cultures</p>
+  <div class="h-sc"><div class="h-sl"></div><div class="h-st">Scroll</div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sw rv">
+    <div class="sh" id="sh-ab">
+      <div class="sh-top">
+        <span class="sh-lbl" data-k="sh-ab">(About)</span>
+        <span class="sh-co">Composer · Artist</span>
+      </div>
+      <div class="sh-rw"></div>
+      <h2 class="sh-t">
+        <span class="tl"><span data-k="ab-l1">A Life in</span></span>
+        <span class="tl it"><span data-k="ab-l2">Music</span></span>
+      </h2>
+    </div>
+    <div class="abg">
+      <div>
+        <div class="pa" onclick="if(isEditMode)document.getElementById('pIn').click()">
+          <img class="pa-img" id="pImg" alt="">
+          <div id="pPh"><div class="ph-ic">◈</div><div class="ph-lb" data-k="ph-lbl">Upload Photo</div></div>
+          <div class="ph-ht" data-k="ph-ht">Change Photo</div>
+        </div>
+        <input type="file" id="pIn" accept="image/*" style="display:none" onchange="loadPortrait(this)">
+      </div>
+      <div>
+        <p class="ab-bd" data-k="about-body">Chong Li Tung, born in Penang, Malaysia, began studying piano at the age of five. She is currently majoring in Theory and Composition at Chinese Culture University under Professor Wen Tze Lu. In 2024, she studied for one semester as an exchange student at Yeungnam University in South Korea under Professor Lim Ju Seub. Her compositions span orchestral, chamber, electronic, and cross-media works. In 2025, she participated in NSO's International Composer Workshop.</p>
+        <div class="ab-meta">
+          <div><div class="aml" data-k="am2l">Education</div><div class="amv" data-k="am2v">Bachelor of Arts in Composition and Theories of Composition (Electronic Music), Communication University of China, China
+
+Bachelor of Arts, Chinese Culture University, Taiwan (ROC)
+
+Master of Music (MMus) in Composition, Western University, Canada (in progress)</div></div>
+          <div><div class="aml" data-k="am1l">Based in</div><div class="amv" data-k="am1v">Penang, Malaysia</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="sw rv">
+    <div class="sh" id="sh-wk">
+      <div class="sh-top">
+        <span class="sh-lbl" data-k="sh-wk">(Works)</span>
+        <span class="sh-co" data-k="sh-wk-co">Chamber · Electronic · Orchestral</span>
+      </div>
+      <div class="sh-rw"></div>
+      <h2 class="sh-t">
+        <span class="tl"><span data-k="wk-l1">Representative</span></span>
+        <span class="tl it"><span data-k="wk-l2">Works</span></span>
+      </h2>
+    </div>
+    <div class="wi" onclick="openModal(1)">
+      <span class="wn">01</span>
+      <div><div class="wt" data-k="w1t">Back to Hometown</div><div class="wd" data-k="w1d">String quartet — Premiered at Yeungnam University, South Korea</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem"><span class="wg" data-k="w1g">Chamber</span><span class="wa">→</span></div>
+    </div>
+    <div class="wi" onclick="openModal(2)">
+      <span class="wn">02</span>
+      <div><div class="wt" data-k="w2t">Pier-2 Series: Tracks Reborn</div><div class="wd" data-k="w2d">Finalist — Music Design Competition, Kaohsiung Youth Design Festival</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem"><span class="wg" data-k="w2g">Cross-Media</span><span class="wa">→</span></div>
+    </div>
+    <div class="wi" onclick="openModal(3)">
+      <span class="wn">03</span>
+      <div><div class="wt" data-k="w3t">The Batik Bird</div><div class="wd" data-k="w3d">Quartet for clarinet, violin, cello & piano — Ensemble Members' Choice Prize</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem"><span class="wg" data-k="w3g">Chamber</span><span class="wa">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ART -->
+<section id="art">
+  <div class="art-shimmer"></div>
+  <div class="art-water" id="artWater"></div>
+  <div class="sw rv">
+    <div class="sh" id="sh-ar">
+      <div class="sh-top">
+        <span class="sh-lbl" data-k="sh-ar">(Visual)</span>
+        <span class="sh-co" data-k="sh-ar-co">Illustration · Painting · Design</span>
+      </div>
+      <div class="sh-rw"></div>
+      <h2 class="sh-t">
+        <span class="tl"><span data-k="ar-l1">Visual</span></span>
+        <span class="tl it"><span data-k="ar-l2">Works</span></span>
+      </h2>
+    </div>
+    <div class="art-scroll" id="artScroll">
+      <div class="art-card">
+        <div class="ac-frame" onclick="openArtModal(0)">
+          <div class="ac-img-wrap"><img class="ac-img" id="ai0"><div class="ac-ico" id="ao0">◈</div></div>
+          <button class="ac-cover-btn" onclick="event.stopPropagation();uploadArtSlot(0,0)" title="Set cover image">◈</button>
+        </div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Hakka Indigo Dyeing</div>
+          <div class="ac-plaque-meta">Piano Quintet · Watercolour</div>
+          <div class="ac-plaque-desc">Watercolor textures in a cool blue-grey palette echo the layered, hand-dyed process of traditional Hakka indigo dyeing.</div>
+        </div>
+      </div>
+      <div class="art-card">
+        <div class="ac-frame" onclick="upArt(1)"><div class="ac-img-wrap"><img class="ac-img" id="ai1"><div class="ac-ico" id="ao1">◈</div></div></div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Untitled II</div>
+          <div class="ac-plaque-meta">Mixed Media</div>
+          <div class="ac-plaque-desc">Description coming soon.</div>
+        </div>
+      </div>
+      <div class="art-card">
+        <div class="ac-frame" onclick="upArt(2)"><div class="ac-img-wrap"><img class="ac-img" id="ai2"><div class="ac-ico" id="ao2">◈</div></div></div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Untitled III</div>
+          <div class="ac-plaque-meta">Mixed Media</div>
+          <div class="ac-plaque-desc">Description coming soon.</div>
+        </div>
+      </div>
+      <div class="art-card">
+        <div class="ac-frame" onclick="upArt(3)"><div class="ac-img-wrap"><img class="ac-img" id="ai3"><div class="ac-ico" id="ao3">◈</div></div></div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Untitled IV</div>
+          <div class="ac-plaque-meta">Mixed Media</div>
+          <div class="ac-plaque-desc">Description coming soon.</div>
+        </div>
+      </div>
+      <div class="art-card">
+        <div class="ac-frame" onclick="upArt(4)"><div class="ac-img-wrap"><img class="ac-img" id="ai4"><div class="ac-ico" id="ao4">◈</div></div></div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Untitled V</div>
+          <div class="ac-plaque-meta">Mixed Media</div>
+          <div class="ac-plaque-desc">Description coming soon.</div>
+        </div>
+      </div>
+      <div class="art-card">
+        <div class="ac-frame" onclick="upArt(5)"><div class="ac-img-wrap"><img class="ac-img" id="ai5"><div class="ac-ico" id="ao5">◈</div></div></div>
+        <div class="ac-plaque">
+          <div class="ac-plaque-title">Untitled VI</div>
+          <div class="ac-plaque-meta">Mixed Media</div>
+          <div class="ac-plaque-desc">Description coming soon.</div>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="artIn" accept="image/*" style="display:none" onchange="loadArt(this)">
+  </div>
+</section>
+
+<!-- ART DETAIL MODAL -->
+<div class="mo" id="artModal" onclick="bgCloseArt(event)">
+  <div class="am-shimmer"></div>
+  <div class="am-top-controls">
+    <button class="mc" onclick="closeArtModal()">Close ✕</button>
+  </div>
+  <audio id="amAudio" loop controls style="display:none;position:fixed;top:2.7rem;right:8rem;z-index:501;height:34px;"></audio>
+  <div class="mb">
+    <p class="mn" id="amN">01</p>
+    <h2 class="mt" id="amT"></h2>
+    <span class="mg" id="amG"></span>
+    <hr class="mdv">
+    <p class="mds" id="amD"></p>
+    <hr class="mdv">
+    <div class="am-gallery-wrap">
+      <div class="am-mode-toggle">
+        <button class="am-mode-btn active" data-mode="cycle" onclick="setArtMode('cycle')">One at a Time</button>
+        <button class="am-mode-btn" data-mode="grid" onclick="setArtMode('grid')">View All Three</button>
+      </div>
+      <div class="am-gallery" id="amGallery"></div>
+      <label class="am-music-upload" id="amMusicUp" for="amAudioIn">♪ Upload Background Music (small file)</label>
+      <input type="file" id="amAudioIn" accept="audio/*" style="display:none" onchange="loadArtMusic(this)">
+      <div class="am-music-link">
+        <input class="vi" id="amLinkInput" type="text" placeholder="Or paste any music link…">
+        <button class="vb" onclick="saveArtLink()">Save Link</button>
+      </div>
+      <a id="amLinkDisplay" href="#" target="_blank" rel="noopener" class="am-link-display">Play Music</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ct-gh" aria-hidden="true">Hello</div>
+  <div class="ct-iw">
+    <div class="sh rv" id="sh-ct">
+      <div class="sh-top">
+        <span class="sh-lbl" data-k="sh-ct">(Contact)</span>
+        <span class="sh-co">reneechong0221@gmail.com</span>
+      </div>
+      <div class="sh-rw"></div>
+      <h2 class="sh-t">
+        <span class="tl"><span data-k="ct-l1">Get in</span></span>
+        <span class="tl it"><span data-k="ct-l2">Touch</span></span>
+      </h2>
+    </div>
+    <p class="cq" data-k="contact-q">"Music is the language that needs no translation."</p>
+    <a href="mailto:reneechong0221@gmail.com" class="cem">reneechong0221@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <span data-k="foot-l">© 2025 Chong Li Tung</span>
+  <svg class="ft-lg" viewBox="-6 6 240 275" xmlns="http://www.w3.org/2000/svg" style="--lgc1:#f2e6ca;">
+    <use href="#lgShape"/>
+  </svg>
+  <span data-k="foot-r">All Rights Reserved</span>
+</footer>
+
+<!-- MODAL -->
+<div class="mo" id="modal" onclick="bgClose(event)">
+  <button class="mc" onclick="closeModal()" data-k="m-close">Close ✕</button>
+  <div class="mb">
+    <p class="mn" id="mN"></p><h2 class="mt" id="mT"></h2>
+    <p class="mi" id="mI"></p><span class="mg" id="mG"></span>
+    <hr class="mdv">
+    <p class="mds" id="mD"></p>
+    <div class="mmt">
+      <div><div class="mml" data-k="mm-inst">Instrumentation</div><div class="mmv" id="mMI"></div></div>
+      <div><div class="mml" data-k="mm-year">Year</div><div class="mmv" id="mMY"></div></div>
+      <div><div class="mml" data-k="mm-prem">Premiere</div><div class="mmv" id="mMP"></div></div>
+    </div>
+    <hr class="mdv">
+    <div class="mss" id="mUploadSection">
+      <div>
+        <div class="msl" data-k="ms-audio">Audio</div>
+        <div class="uz" id="aZone" onclick="document.getElementById('aIn').click()"><div class="uz-ic">♪</div><div class="uz-tx" data-k="a-up">Upload Audio File</div></div>
+        <audio id="aPlayer" controls style="display:none"></audio>
+        <input type="file" id="aIn" accept="audio/*" style="display:none" onchange="loadAudio(this)">
+      </div>
+      <div>
+        <div class="msl" data-k="ms-video">Video</div>
+        <input class="vi" id="vUrl" type="text" placeholder="Paste YouTube or Vimeo URL…">
+        <button class="vb" onclick="loadVideo()" data-k="v-load">Load Video</button>
+        <iframe class="vf" id="vFrame" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div id="mVideoLinks" style="display:none;">
+      <div class="msl">Watch</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.8rem;">
+        <a href="https://youtu.be/6QO8Ahq-9Bg" target="_blank" rel="noopener" class="am-link-display" style="display:inline-block;margin-top:0;">Youth in Motion (青春CF)</a>
+        <a href="https://youtu.be/TI1vmWy33yU" target="_blank" rel="noopener" class="am-link-display" style="display:inline-block;margin-top:0;">Above the Horizon (駁二空拍)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const T={
+  en:{'nav-logo':'CHONG LI TUNG','nav-about':'About','nav-works':'Works','nav-art':'Others','nav-contact':'Contact','hero-ey':'Composer · Artist','hero-l1':'CHONG','hero-l2':'LI TUNG','hero-tag':'Music and Art that speak across cultures','sh-ab':'(About)','ab-l1':'A Life in','ab-l2':'Music','about-body':"Chong Li Tung, born in Penang, Malaysia, began studying piano at the age of five. She is currently majoring in Theory and Composition at Chinese Culture University under Professor Wen Tze Lu. In 2024, she studied for one semester as an exchange student at Yeungnam University in South Korea under Professor Lim Ju Seub. Her compositions span orchestral, chamber, electronic, and cross-media works. In 2025, she participated in NSO's International Composer Workshop.",'ph-lbl':'Upload Photo','ph-ht':'Change Photo','am1l':'Based in','am1v':'Penang, Malaysia','am2l':'Education','am2v':'Bachelor of Arts in Composition and Theories of Composition (Electronic Music), Communication University of China, China\n\nBachelor of Arts, Chinese Culture University, Taiwan (ROC)\n\nMaster of Music (MMus) in Composition, Western University, Canada (in progress)','am3l':'Advisor','am3v':'Prof. Wen Tze Lu','sh-wk':'(Works)','sh-wk-co':'Chamber · Electronic · Orchestral','wk-l1':'Representative','wk-l2':'Works','w1t':'Back to Hometown','w1d':'String quartet — Premiered at Yeungnam University, South Korea','w1g':'Chamber','w2t':'Pier-2 Series: Tracks Reborn','w2d':'Finalist — Music Design Competition, Kaohsiung Youth Design Festival','w2g':'Cross-Media','w3t':'The Batik Bird','w3d':"Quartet for clarinet, violin, cello & piano — Ensemble Members' Choice Prize",'w3g':'Chamber','sh-ar':'(Visual)','sh-ar-co':'Illustration · Painting · Design','ar-l1':'Visual','ar-l2':'Works','art-up':'Upload Artwork','art-chg':'Upload','sh-ct':'(Contact)','ct-l1':'Get in','ct-l2':'Touch','contact-q':'"Music is the language that needs no translation."','foot-l':'© 2025 Chong Li Tung','foot-r':'All Rights Reserved','m-close':'Close ✕','mm-inst':'Instrumentation','mm-year':'Year','mm-prem':'Premiere','ms-audio':'Audio','ms-video':'Video','a-up':'Upload Audio File','v-load':'Load Video'},
+  zh:{'nav-logo':'鍾佳彤','nav-about':'簡介','nav-works':'作品','nav-art':'藝術','nav-contact':'聯絡','hero-ey':'作曲家 · 藝術家','hero-l1':'鍾佳彤','hero-l2':'作曲家','hero-tag':'以音樂與藝術跨越語言的界限','sh-ab':'（簡介）','ab-l1':'音樂','ab-l2':'人生','about-body':'鍾佳彤，馬來西亞檳城人，自五歲起開始學習鋼琴。中國文化大學音樂系主修理論作曲，師從呂文慈教授。2024年赴韓國嶺南大學交換一學期，師從林周燮教授。創作涵蓋管絃樂、室內樂、電子音樂及跨媒介作品。2025年參加NSO《以樂會客2.0》國際作曲家工作坊。','ph-lbl':'點擊上傳照片','ph-ht':'更換照片','am1l':'出生地','am1v':'馬來西亞 · 檳城','am2l':'就讀院校','am2v':'中國文化大學','am3l':'指導教授','am3v':'呂文慈教授','sh-wk':'（作品）','sh-wk-co':'室內樂 · 電聲 · 管絃樂','wk-l1':'代表','wk-l2':'作品','w1t':'《鄉音組曲》','w1d':'弦樂四重奏 ── 韓國嶺南大學首演','w1g':'室內樂','w2t':'《駁影系列：軌跡新聲》','w2d':'入圍高雄「青春設計節」音樂設計比賽決賽','w2g':'跨媒介','w3t':'《巴蒂鳥》','w3d':'豎笛、小提琴、大提琴與鋼琴四重奏 ── 榮獲「對位室內樂團」團員票選獎','w3g':'室內樂','sh-ar':'（視覺）','sh-ar-co':'插畫 · 繪畫 · 設計','ar-l1':'視覺','ar-l2':'藝術','art-up':'點擊上傳','art-chg':'更換','sh-ct':'（聯絡）','ct-l1':'聯絡','ct-l2':'我','contact-q':'「音樂，是超越語言的語言。」','foot-l':'© 2025 鍾佳彤','foot-r':'版權所有','m-close':'關閉 ✕','mm-inst':'編制','mm-year':'年份','mm-prem':'首演','ms-audio':'音頻','ms-video':'影片','a-up':'上傳音頻檔案','v-load':'載入影片'},
+  ko:{'nav-logo':'종리통 鍾佳彤','nav-about':'소개','nav-works':'작품','nav-art':'미술','nav-contact':'연락','hero-ey':'작곡가 · 예술가','hero-l1':'종리통','hero-l2':'鍾佳彤','hero-tag':'음악과 미술로 문화를 넘어서','sh-ab':'(소개)','ab-l1':'음악과 함께한','ab-l2':'삶','about-body':'말레이시아 페낭 출신의 종리통은 다섯 살부터 피아노를 배우기 시작했습니다. 현재 중국문화대학교에서 이론작곡을 전공하며 뤼원츠 교수에게 사사하고 있습니다. 2024년 한국 영남대학교에서 임주섭 교수 지도 아래 한 학기 교환학생으로 수학했습니다. 관현악, 실내악, 전자음악, 복합매체 등 다양한 장르의 작품을 작곡합니다. 2025년 NSO 국제 작곡가 워크숍에 참가했습니다.','ph-lbl':'사진 업로드','ph-ht':'사진 변경','am1l':'출신지','am1v':'말레이시아 페낭','am2l':'대학교','am2v':'중국문화대학교','am3l':'지도교수','am3v':'뤼원츠 교수','sh-wk':'(작품)','sh-wk-co':'실내악 · 전자음악 · 관현악','wk-l1':'대표','wk-l2':'작품','w1t':'《향음조곡》','w1d':'현악 사중주 — 한국 영남대학교 초연','w1g':'실내악','w2t':'《박영 시리즈: 궤적의 새로운 소리》','w2d':'가오슝 청춘 디자인 페스티벌 결선 진출','w2g':'복합매체','w3t':'《바틱 새》','w3d':'클라리넷, 바이올린, 첼로, 피아노를 위한 사중주 — 단원 투표상','w3g':'실내악','sh-ar':'(비주얼)','sh-ar-co':'일러스트 · 회화 · 디자인','ar-l1':'시각','ar-l2':'예술','art-up':'업로드','art-chg':'변경','sh-ct':'(연락)','ct-l1':'연락','ct-l2':'하기','contact-q':'"음악은 번역이 필요 없는 언어입니다."','foot-l':'© 2025 종리통','foot-r':'저작권 보호','m-close':'닫기 ✕','mm-inst':'편성','mm-year':'연도','mm-prem':'초연','ms-audio':'음원','ms-video':'영상','a-up':'음원 파일 업로드','v-load':'영상 불러오기'},
+  ms:{'nav-logo':'CHONG LI TUNG','nav-about':'Tentang','nav-works':'Karya','nav-art':'Seni','nav-contact':'Hubungi','hero-ey':'Komposer · Seniman','hero-l1':'CHONG','hero-l2':'LI TUNG','hero-tag':'Muzik dan Seni yang merentasi sempadan budaya','sh-ab':'(Tentang)','ab-l1':'Hidup dalam','ab-l2':'Muzik','about-body':'Chong Li Tung, berasal dari Pulau Pinang, Malaysia, mula belajar piano pada usia lima tahun. Beliau sedang mengikuti pengajian Teori dan Komposisi di Universiti Kebudayaan Cina di bawah Profesor Wen Tze Lu. Pada 2024, beliau menjadi pelajar pertukaran di Universiti Yeungnam. Pada 2025, beliau menyertai Bengkel Komposer Antarabangsa NSO.','ph-lbl':'Muat Naik Foto','ph-ht':'Tukar Foto','am1l':'Asal','am1v':'Pulau Pinang, Malaysia','am2l':'Universiti','am2v':'Universiti Kebudayaan Cina','am3l':'Penyelia','am3v':'Prof. Wen Tze Lu','sh-wk':'(Karya)','sh-wk-co':'Bilik Muzik · Elektronik · Orkestra','wk-l1':'Karya','wk-l2':'Terpilih','w1t':'Back to Hometown','w1d':'Kuartet gesek — Universiti Yeungnam, Korea Selatan','w1g':'Bilik Muzik','w2t':'Siri Pier-2: Tracks Reborn','w2d':'Finalis — Festival Reka Bentuk Belia Kaohsiung','w2g':'Pelbagai Media','w3t':'Burung Batik','w3d':'Kuartet untuk klarinet, biola, cello & piano — Hadiah Pilihan Ahli Ensemble','w3g':'Bilik Muzik','sh-ar':'(Visual)','sh-ar-co':'Ilustrasi · Lukisan · Reka Bentuk','ar-l1':'Karya','ar-l2':'Visual','art-up':'Muat Naik','art-chg':'Tukar','sh-ct':'(Hubungi)','ct-l1':'Hubungi','ct-l2':'Saya','contact-q':'"Muzik adalah bahasa yang tidak memerlukan terjemahan."','foot-l':'© 2025 Chong Li Tung','foot-r':'Hak Cipta Terpelihara','m-close':'Tutup ✕','mm-inst':'Instrumentasi','mm-year':'Tahun','mm-prem':'Perdana','ms-audio':'Audio','ms-video':'Video','a-up':'Muat Naik Fail Audio','v-load':'Muatkan Video'},
+  ta:{'nav-logo':'சோங் லி டுங்','nav-about':'அறிமுகம்','nav-works':'படைப்புகள்','nav-art':'கலை','nav-contact':'தொடர்பு','hero-ey':'இசையமைப்பாளர் · கலைஞர்','hero-l1':'சோங் லி','hero-l2':'டுங்','hero-tag':'இசையும் கலையும் கலாச்சாரங்களை இணைக்கிறது','sh-ab':'(அறிமுகம்)','ab-l1':'இசையில்','ab-l2':'வாழ்க்கை','about-body':'மலேசியாவின் பினாங்கில் பிறந்த சோங் லி டுங், ஐந்து வயதில் பியானோ கற்கத் தொடங்கினார். தற்போது சீன கலாச்சார பல்கலைக்கழகத்தில் இசைக் கோட்பாடு மற்றும் இசையமைப்பு பிரிவில் பேராசிரியர் வென் தெ லூவின் கீழ் படிக்கிறார். 2024இல் தென் கொரியாவின் யோங்னாம் பல்கலைக்கழகத்தில் பயின்றார். 2025இல் NSO சர்வதேச இசையமைப்பாளர் பட்டறையில் பங்கேற்றார்.','ph-lbl':'புகைப்படம் பதிவேற்றவும்','ph-ht':'படம் மாற்றவும்','am1l':'பிறந்த இடம்','am1v':'பினாங்கு, மலேசியா','am2l':'கல்லூரி','am2v':'சீன கலாச்சார பல்கலைக்கழகம்','am3l':'வழிகாட்டி','am3v':'பேரா. வென் தெ லூ','sh-wk':'(படைப்புகள்)','sh-wk-co':'சேம்பர் · மின்னணு · ஆர்க்கெஸ்ட்ரா','wk-l1':'சிறப்பு','wk-l2':'படைப்புகள்','w1t':'சொந்த ஊர் திரும்புதல்','w1d':'நரம்பிசைக் குழு நான்கிணை — யோங்னாம் பல்கலைக்கழகம், தென் கொரியா','w1g':'சேம்பர்','w2t':'பியர்-2 தொடர்: புதுப்பிக்கப்பட்ட பாதைகள்','w2d':'கோஷியுங் யூத் டிசைன் பெஸ்டிவல் இறுதிப்போட்டியாளர்','w2g':'கலப்பு ஊடகம்','w3t':'பட்டிக் பறவை','w3d':'கிளாரினெட், வயலின், செல்லோ & பியானோவிற்கான நான்கிணை — உறுப்பினர் விருப்பப் பரிசு','w3g':'சேம்பர்','sh-ar':'(காட்சிக் கலை)','sh-ar-co':'ஓவியம் · வரைகலை · வடிவமைப்பு','ar-l1':'காட்சி','ar-l2':'கலை','art-up':'பதிவேற்றவும்','art-chg':'மாற்றவும்','sh-ct':'(தொடர்பு)','ct-l1':'தொடர்பு','ct-l2':'கொள்ளுங்கள்','contact-q':'"இசை என்பது மொழிபெயர்ப்பே தேவையில்லாத மொழி."','foot-l':'© 2025 சோங் லி டுங்','foot-r':'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை','m-close':'மூடு ✕','mm-inst':'கருவிகள்','mm-year':'ஆண்டு','mm-prem':'முதல் நிகழ்வு','ms-audio':'ஆடியோ','ms-video':'வீடியோ','a-up':'ஆடியோ கோப்பை பதிவேற்றவும்','v-load':'வீடியோ ஏற்றவும்'}
+};
+const WD={
+  1:{num:'01',en:{t:'Back to Hometown',i:'String Quartet',g:'Chamber',y:'2024',p:'Yeungnam University, South Korea',d:"A string quartet drawing on the sounds and memories of Penang, Malaysia. The work weaves nostalgic folk melodic material with contemporary harmonic language, evoking the landscape, scents, and warmth of the composer's hometown."},zh:{t:'《鄉音組曲》',i:'弦樂四重奏',g:'室內樂',y:'2024',p:'韓國嶺南大學',d:'以馬來西亞檳城的聲音與記憶為靈感的弦樂四重奏。融合懷舊民間旋律素材與當代和聲語彙，喚起作曲家故鄉的風土人情與溫暖記憶。'},ko:{t:'《향음조곡》',i:'현악 사중주',g:'실내악',y:'2024',p:'한국 영남대학교',d:'말레이시아 페낭의 소리와 기억에서 영감을 받은 현악 사중주. 향수 어린 민요 선율과 현대적 화성 언어를 엮어 작곡가의 고향 풍경과 따뜻함을 담아낸 작품입니다.'},ms:{t:'Back to Hometown',i:'Kuartet Gesek',g:'Bilik Muzik',y:'2024',p:'Universiti Yeungnam, Korea Selatan',d:'Kuartet gesek terinspirasi daripada bunyi dan kenangan Pulau Pinang. Menggabungkan melodi folk nostalgia dengan bahasa harmoni kontemporari.'},ta:{t:'சொந்த ஊர் திரும்புதல்',i:'நரம்பிசைக் குழு நான்கிணை',g:'சேம்பர்',y:'2024',p:'யோங்னாம் பல்கலைக்கழகம், தென் கொரியா',d:'மலேசியாவின் பினாங்கின் ஒலிகளும் நினைவுகளும் ஊடாடும் நரம்பிசைக் குழு நான்கிணை. நவீன இசை மொழியுடன் பாரம்பரிய இழைகளை இணைக்கிறது.'}},
+  2:{num:'02',en:{t:'Pier-2 Series: Tracks Reborn',i:'Electroacoustic / Cross-Media',g:'Cross-Media',y:'2024',p:'Kaohsiung Youth Design Festival',d:"An electroacoustic and cross-media work inspired by Kaohsiung's Pier-2 Art Center. The piece transforms field recordings from the industrial waterfront into a sonic journey through memory, identity, and urban transformation."},zh:{t:'《駁影系列：軌跡新聲》',i:'電聲跨媒介',g:'跨媒介',y:'2024',p:'高雄青春設計節',d:'以高雄駁二藝術特區為靈感的電聲跨媒介作品。將工業碼頭的田野錄音轉化為穿越記憶、身份認同與城市變遷的聲音旅程。'},ko:{t:'《박영 시리즈: 궤적의 새로운 소리》',i:'전자음향 / 복합매체',g:'복합매체',y:'2024',p:'가오슝 청춘 디자인 페스티벌',d:'가오슝 박영 예술특구에서 영감을 받은 전자음향·복합매체 작품. 산업 항구의 현장 녹음을 기억과 도시 변화의 음향 여정으로 변환합니다.'},ms:{t:'Siri Pier-2: Tracks Reborn',i:'Elektroakustik / Pelbagai Media',g:'Pelbagai Media',y:'2024',p:'Festival Reka Bentuk Belia Kaohsiung',d:'Karya elektroakustik terinspirasi daripada Pier-2 Art Center. Rakaman lapangan pelabuhan industri diubah menjadi perjalanan bunyi yang menyentuh kenangan.'},ta:{t:'பியர்-2 தொடர்: புதுப்பிக்கப்பட்ட பாதைகள்',i:'மின்னணு / கலப்பு ஊடகம்',g:'கலப்பு ஊடகம்',y:'2024',p:'கோஷியுங் யூத் டிசைன் பெஸ்டிவல்',d:'கோஷியுங் பியர்-2 கலை மையத்தால் ஈர்க்கப்பட்ட மின்னணு-ஒலி படைப்பு. துறைமுக ஒலிகளை நினைவும் நகர மாற்றமும் நிறைந்த பயணமாக மாற்றுகிறது.'}},
+  3:{num:'03',en:{t:'The Batik Bird',i:'Clarinet, Violin, Cello & Piano',g:'Chamber',y:'2024',p:'Counterpoint Chamber Ensemble',d:"A chamber quartet celebrating the traditional Malaysian art of batik. The work's intricate, layered textures mirror the painstaking process of hand-drawn batik patterns, evoking the vibrant colours and cultural richness of this beloved craft."},zh:{t:'《巴蒂鳥》',i:'豎笛、小提琴、大提琴與鋼琴',g:'室內樂',y:'2024',p:'對位室內樂團',d:'慶頌馬來西亞傳統蠟染藝術的室內樂四重奏。精細的層疊織體呼應手繪蠟染的繁複工序，旋律素材喚起這門工藝鮮豔的色彩與文化底蘊。'},ko:{t:'《바틱 새》',i:'클라리넷, 바이올린, 첼로, 피아노',g:'실내악',y:'2024',p:'대위 실내악단',d:'말레이시아 전통 바틱 예술을 기리는 실내악 사중주. 정교하게 층층이 쌓인 텍스처는 손으로 그린 바틱 문양의 세밀한 과정을 반영합니다.'},ms:{t:'Burung Batik',i:'Klarinet, Biola, Cello & Piano',g:'Bilik Muzik',y:'2024',p:'Counterpoint Chamber Ensemble',d:'Kuartet bilik meraikan seni batik tradisional Malaysia. Tekstur berlapis mencerminkan proses rumit lukisan batik tangan.'},ta:{t:'பட்டிக் பறவை',i:'கிளாரினெட், வயலின், செல்லோ & பியானோ',g:'சேம்பர்',y:'2024',p:'கவுண்டர்பாயிண்ட் சேம்பர் என்சம்பிள்',d:'மலேசியாவின் பாரம்பரிய பட்டிக் கலையை கொண்டாடும் சேம்பர் நான்கிணை. இசையின் அடுக்கடுக்கான ஒட்டுமொத்தங்கள் கைவினைஞரின் நுட்பமான வேலையை பிரதிபலிக்கின்றன.'}}
+};
+
+let lang='en',curWork=1,curCell=-1;
+const media={1:{a:null,v:null},2:{a:null,v:null},3:{a:null,v:null}};
+
+function toggleLangDD(){document.getElementById('langDD').classList.toggle('open');}
+document.addEventListener('click',e=>{
+  const dd=document.getElementById('langDD');
+  if(dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+
+function wrapWords(el){
+  if(!el)return;
+  const words=el.textContent.trim().split(/\s+/);
+  el.innerHTML=words.map(w=>'<span class="hw">'+w+'</span>').join(' ');
+}
+function refreshHoverWords(){
+  wrapWords(document.getElementById('heroTag'));
+  wrapWords(document.getElementById('heroL1'));
+  wrapWords(document.getElementById('heroL2'));
+  wrapWords(document.getElementById('navName'));
+}
+function setLang(l,btn){
+  lang=l;const d=T[l];
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=d[el.getAttribute('data-k')];if(v!==undefined)el.textContent=v;});
+  document.querySelectorAll('.lm-item').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  document.getElementById('langCode').textContent=l.toUpperCase();
+  document.getElementById('langDD').classList.remove('open');
+  refreshHoverWords();
+}
+refreshHoverWords();
+
+function loadPortrait(inp){
+  if(!inp.files||!inp.files[0])return;
+  const r=new FileReader();r.onload=async e=>{
+    const dataUrl=e.target.result;
+    const img=document.getElementById('pImg');img.src=dataUrl;img.style.display='block';document.getElementById('pPh').style.display='none';
+    try{await window.storage.set('about-photo',dataUrl,true);}catch(err){console.error('Could not save photo:',err);}
+  };
+  r.readAsDataURL(inp.files[0]);inp.value='';
+}
+(async function(){
+  try{
+    const res=await window.storage.get('about-photo',true);
+    if(res&&res.value){
+      const img=document.getElementById('pImg');img.src=res.value;img.style.display='block';
+      const ph=document.getElementById('pPh');if(ph)ph.style.display='none';
+    }
+  }catch(e){/* no saved photo yet */}
+})();
+const AD={
+  0:{imgCount:3,imgTitles:[
+    {t:'〈浸染〉Dip Dye',cn:'浸染山城一抹藍，布織光影歲月間。',en:'Indigo steeps the quiet hills, time woven in the passing light.'},
+    {t:'〈氧化〉Oxidation',cn:'錫光映照烈日下，河畔浪淘客家沙。',en:'Sunlight mirrors the sheen of tin, Hakka sand is churned by waves along the riverbank.'},
+    {t:'〈日曬〉Exposure',cn:'鑼鈸齊催七星步，鼓點聲聲震客庄。',en:'The Lion paces Seven Stars to clanging cymbals, drum sounds loudly awaken the Hakka community.'}
+  ],
+    en:{t:'Hakka Indigo Dyeing: Painting and Sound',g:'Piano Quintet · Visual Concept',d:'Visual concept created for the piano quintet — watercolor textures in a cool blue-grey palette echo the layered, hand-dyed process of traditional Hakka indigo dyeing.'},
+    zh:{t:'《客家藍染：畫與聲》',g:'鋼琴五重奏．視覺概念',d:'為鋼琴五重奏創作的視覺概念，取材自客家藍染工藝，水彩質感搭配沉靜的藍灰色調，呼應層層手工染布的過程。'},
+    ko:{t:'《하카 쪽염색: 그림과 소리》',g:'피아노 오중주 · 시각 콘셉트',d:'하카족의 쪽염색 전통에서 영감을 받은 피아노 오중주를 위한 시각 콘셉트. 차분한 청회색 톤의 수채화 질감이 겹겹이 손염색되는 과정을 표현합니다.'},
+    ms:{t:'Pewarnaan Indigo Hakka: Lukisan dan Bunyi',g:'Kuintet Piano · Konsep Visual',d:'Konsep visual untuk kuintet piano yang diilhamkan oleh tradisi pewarnaan indigo Hakka — tekstur cat air dalam palet kelabu-biru mencerminkan proses pewarnaan kain secara berlapis.'},
+    ta:{t:'ஹக்கா நீலமிடும் கலை: ஓவியமும் ஒலியும்',g:'பியானோ ஐங்கருவி · காட்சி கருத்து',d:'ஹக்கா நீல வண்ணமிடும் பாரம்பரியத்தால் ஈர்க்கப்பட்ட பியானோ ஐங்கருவி இசைக்கான காட்சி கருத்து — அமைதியான நீலம்-சாம்பல் நீர்வண்ண அமைப்பு அடுக்கடுக்கான வண்ணமிடும் செயல்முறையை பிரதிபலிக்கிறது.'}
+  }
+};
+let curArtSlot=-1;
+const EDIT_CODE='k9Xr2mQp7VzL4tN8wBc3F';
+let isEditMode=new URLSearchParams(window.location.search).get('edit')===EDIT_CODE;
+if(isEditMode)document.body.classList.add('edit-mode');
+let ftClickCount=0,ftClickTimer=null;
+function bindFooterUnlock(){
+  const ftLogo=document.querySelector('.ft-lg');
+  if(!ftLogo||ftLogo.dataset.bound)return;
+  ftLogo.dataset.bound='1';
+  ftLogo.style.cursor='pointer';
+  ftLogo.addEventListener('click',()=>{
+    ftClickCount++;
+    clearTimeout(ftClickTimer);
+    ftClickTimer=setTimeout(()=>{ftClickCount=0;},2500);
+    if(ftClickCount>=5){
+      isEditMode=!isEditMode;
+      document.body.classList.toggle('edit-mode',isEditMode);
+      alert(isEditMode?'Edit mode ON — you can now upload photos.':'Edit mode OFF.');
+      ftClickCount=0;
+    }
+  });
+}
+bindFooterUnlock();
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bindFooterUnlock);}
+function upArt(i){if(!isEditMode)return;curCell=i;curArtSlot=-1;document.getElementById('artIn').click();}
+function uploadArtSlot(i,s){if(!isEditMode)return;curCell=i;curArtSlot=s;document.getElementById('artIn').click();}
+function openArtModal(i){
+  if(!AD[i]){upArt(i);return;}
+  curCell=i;
+  const d=AD[i][lang]||AD[i].en;
+  document.getElementById('amN').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('amT').textContent=d.t;
+  document.getElementById('amG').textContent=d.g;
+  document.getElementById('amD').textContent=d.d;
+  const gallery=document.getElementById('amGallery');
+  gallery.innerHTML='';
+  gallery.classList.remove('mode-grid');
+  document.querySelectorAll('.am-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode==='cycle'));
+  for(let s=0;s<AD[i].imgCount;s++){
+    const item=document.createElement('div');
+    item.className='am-item';
+    const slot=document.createElement('div');
+    slot.className='am-slot';
+    slot.onclick=()=>uploadArtSlot(i,s);
+    slot.innerHTML='<img id="amImg'+i+'_'+s+'"><div class="am-ico">◈</div>';
+    const td=(AD[i].imgTitles&&AD[i].imgTitles[s])||{t:'Image '+(s+1),cn:'',en:''};
+    const title=document.createElement('div');
+    title.className='am-slot-title';
+    title.innerHTML='<span>'+td.t+'</span><div class="am-slot-desc"><div class="am-slot-desc-cn">'+td.cn+'</div><div class="am-slot-desc-en">'+td.en+'</div></div>';
+    item.appendChild(slot);
+    item.appendChild(title);
+    gallery.appendChild(item);
+  }
+  startArtCycle();
+  loadArtModalImages(i);
+  restoreArtMusic();
+  restoreArtLink();
+  document.getElementById('artModal').classList.add('open');document.body.style.overflow='hidden';
+}
+function toggleArtMusic(){
+  const audio=document.getElementById('amAudio');
+  const btn=document.getElementById('amMuteBtn');
+  if(!audio.src){alert('No music has been saved yet for this artwork.');return;}
+  if(audio.paused){
+    audio.play().then(()=>{
+      btn.classList.remove('muted');
+      btn.textContent='♪ Music';
+    }).catch(err=>{
+      btn.classList.add('muted');
+      btn.textContent='♪ Muted';
+      alert('Playback was blocked by the browser: '+(err&&err.message?err.message:err));
+    });
+  }else{
+    audio.pause();
+    btn.classList.add('muted');
+    btn.textContent='♪ Muted';
+  }
+}
+function setupMusicUpload(){
+  const audioInput=document.getElementById('amAudioIn');
+  if(audioInput&&!audioInput.dataset.bound){
+    audioInput.dataset.bound='1';
+    audioInput.addEventListener('change',function(){
+      loadArtMusic(this);
+    });
+  }
+  const muteBtn=document.getElementById('amMuteBtn');
+  if(muteBtn&&!muteBtn.dataset.bound){
+    muteBtn.dataset.bound='1';
+    muteBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      toggleArtMusic();
+    });
+  }
+}
+setupMusicUpload();
+function loadArtMusic(inp){
+  if(!isEditMode||!inp.files||!inp.files[0])return;
+  const file=inp.files[0];
+  alert('File selected: '+file.name+' ('+Math.round(file.size/1024)+'KB, type: '+file.type+')');
+  if(file.size>2*1024*1024){alert('This audio file is too large to save (limit ~2MB — please use a short, heavily compressed clip). Your file is '+Math.round(file.size/1024)+'KB.');inp.value='';return;}
+  const r=new FileReader();
+  r.onerror=()=>{alert('FileReader error: could not read the file.');};
+  r.onload=async e=>{
+    try{
+      const dataUrl=e.target.result;
+      const audio=document.getElementById('amAudio');
+      const btn=document.getElementById('amMuteBtn');
+      audio.src=dataUrl;
+      alert('File read successfully, attempting to save...');
+      if(!window.storage){alert('window.storage is not available in this environment.');return;}
+      await window.storage.set('art-music-0',dataUrl,true);
+      audio.play().then(()=>{
+        btn.classList.remove('muted');
+        alert('Music saved and playing.');
+      }).catch(err=>{
+        btn.classList.add('muted');
+        alert('Music saved. Click the ♪ button (top right) to start playback — your browser blocks automatic sound until you click. ('+(err&&err.message?err.message:err)+')');
+      });
+    }catch(err){
+      alert('Error while saving music: '+(err&&err.message?err.message:err));
+      console.error('loadArtMusic error:',err);
+    }
+  };
+  r.readAsDataURL(file);inp.value='';
+}
+async function restoreArtMusic(){
+  const audio=document.getElementById('amAudio');
+  const btn=document.getElementById('amMuteBtn');
+  try{
+    const res=await window.storage.get('art-music-0',true);
+    if(res&&res.value){
+      audio.src=res.value;
+      audio.play().then(()=>btn.classList.remove('muted')).catch(()=>btn.classList.add('muted'));
+    }
+  }catch(e){}
+}
+function setArtMode(mode){
+  const gallery=document.getElementById('amGallery');
+  gallery.classList.toggle('mode-grid',mode==='grid');
+  document.querySelectorAll('.am-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  if(mode==='grid'){clearInterval(artCycleTimer);}
+  else{startArtCycle();}
+}
+let artCycleTimer=null;
+function startArtCycle(){
+  clearInterval(artCycleTimer);
+  const items=[...document.querySelectorAll('#artModal .am-item')];
+  if(!items.length)return;
+  let idx=0;
+  function showTurn(){
+    items.forEach((it,k)=>{
+      it.classList.toggle('spot',k===idx);
+      it.querySelector('.am-slot-title').classList.remove('auto-show');
+    });
+    const titleEl=items[idx].querySelector('.am-slot-title');
+    setTimeout(()=>{
+      titleEl.classList.add('auto-show');
+      setTimeout(()=>titleEl.classList.remove('auto-show'),4200);
+    },900);
+    idx=(idx+1)%items.length;
+  }
+  showTurn();
+  artCycleTimer=setInterval(showTurn,8000);
+}
+function closeArtModal(){clearInterval(artCycleTimer);document.getElementById('artModal').classList.remove('open');document.body.style.overflow='';const a=document.getElementById('amAudio');if(a){a.pause();}}
+function saveArtLink(){
+  if(!isEditMode)return;
+  const input=document.getElementById('amLinkInput');
+  const url=input.value.trim();
+  if(!url)return;
+  const display=document.getElementById('amLinkDisplay');
+  display.href=url;
+  display.style.display='inline-block';
+  window.storage.set('art-link-0',url,true).then(function(){
+    alert('Link saved.');
+  }).catch(function(err){
+    alert('Could not save link.');
+  });
+}
+function restoreArtLink(){
+  window.storage.get('art-link-0',true).then(function(res){
+    if(res&&res.value){
+      const display=document.getElementById('amLinkDisplay');
+      display.href=res.value;
+      display.style.display='inline-block';
+    }
+  }).catch(function(e){});
+}
+function bgCloseArt(e){if(e.target===document.getElementById('artModal'))closeArtModal();}
+async function loadArtModalImages(i){
+  for(let s=0;s<AD[i].imgCount;s++){
+    try{
+      const res=await window.storage.get('art-cell-'+i+'-'+s,true);
+      const imgEl=document.getElementById('amImg'+i+'_'+s);
+      if(res&&res.value&&imgEl){imgEl.src=res.value;imgEl.style.display='block';}
+    }catch(e){}
+  }
+}
+function loadArt(inp){
+  if(!inp.files||!inp.files[0])return;
+  const r=new FileReader();r.onload=async e=>{
+    const dataUrl=e.target.result;
+    if(curArtSlot>=0){
+      const imgEl=document.getElementById('amImg'+curCell+'_'+curArtSlot);
+      if(imgEl){imgEl.src=dataUrl;imgEl.style.display='block';}
+      try{await window.storage.set('art-cell-'+curCell+'-'+curArtSlot,dataUrl,true);}catch(err){}
+      if(curArtSlot===0){
+        const img=document.getElementById('ai'+curCell);img.src=dataUrl;img.style.display='block';
+        const ic=document.getElementById('ao'+curCell);
+        if(ic)ic.style.display='none';
+      }
+      curArtSlot=-1;
+    }else if(curCell>=0){
+      const img=document.getElementById('ai'+curCell);img.src=dataUrl;img.style.display='block';
+      const ic=document.getElementById('ao'+curCell);
+      if(ic)ic.style.display='none';
+      try{await window.storage.set('art-cell-'+curCell,dataUrl,true);}catch(err){console.error('Could not save artwork:',err);}
+    }
+  };r.readAsDataURL(inp.files[0]);inp.value='';
+}
+async function restoreArt(){
+  try{
+    const res=await window.storage.get('art-cell-0-0',true);
+    if(res&&res.value){
+      const img=document.getElementById('ai0');img.src=res.value;img.style.display='block';
+      const ic=document.getElementById('ao0');
+      if(ic)ic.style.display='none';
+    }
+  }catch(e){}
+  for(let i=1;i<6;i++){
+    try{
+      const res=await window.storage.get('art-cell-'+i,true);
+      if(res&&res.value){
+        const img=document.getElementById('ai'+i);img.src=res.value;img.style.display='block';
+        const ic=document.getElementById('ao'+i);
+        if(ic)ic.style.display='none';
+      }
+    }catch(e){/* not set yet */}
+  }
+}
+restoreArt();
+function openModal(n){
+  curWork=n;const w=WD[n],d=w[lang]||w.en;
+  const ids=['mN','mT','mI','mG','mD','mMI','mMY','mMP'],vals=[w.num,d.t,d.i,d.g,d.d,d.i,d.y,d.p];
+  ids.forEach((id,i)=>document.getElementById(id).textContent=vals[i]);
+  const m=media[n],ap=document.getElementById('aPlayer'),az=document.getElementById('aZone'),vf=document.getElementById('vFrame');
+  m.a?(ap.src=m.a,ap.style.display='block',az.style.display='none'):(ap.src='',ap.style.display='none',az.style.display='flex');
+  m.v?(vf.src=m.v,vf.style.display='block'):(vf.src='',vf.style.display='none',document.getElementById('vUrl').value='');
+  document.getElementById('mVideoLinks').style.display=(n===2)?'block':'none';
+  document.getElementById('mUploadSection').style.display=(n===2)?'none':'grid';
+  document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';document.getElementById('aPlayer').pause();}
+function bgClose(e){if(e.target===document.getElementById('modal'))closeModal();}
+function loadAudio(inp){
+  if(!inp.files||!inp.files[0])return;
+  const r=new FileReader();r.onload=e=>{const ap=document.getElementById('aPlayer');ap.src=e.target.result;ap.style.display='block';document.getElementById('aZone').style.display='none';media[curWork].a=e.target.result;};
+  r.readAsDataURL(inp.files[0]);inp.value='';
+}
+function loadVideo(){
+  const raw=document.getElementById('vUrl').value.trim();if(!raw)return;
+  let em=raw;
+  const yt=raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+  const vi=raw.match(/vimeo\.com\/(\d+)/);
+  if(yt)em='https://www.youtube.com/embed/'+yt[1];
+  else if(vi)em='https://player.vimeo.com/video/'+vi[1];
+  const vf=document.getElementById('vFrame');vf.src=em;vf.style.display='block';media[curWork].v=em;
+}
+
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.rv,.sh').forEach(el=>obs.observe(el));
+
+window.addEventListener('scroll',()=>document.getElementById('mn').classList.toggle('sc',scrollY>80));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-84,behavior:'smooth'});});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+const artSection=document.getElementById('art');
+if(artSection){
+  artSection.addEventListener('mousemove',e=>{
+    const rect=artSection.getBoundingClientRect();
+    const x=((e.clientX-rect.left)/rect.width*100).toFixed(1);
+    const y=((e.clientY-rect.top)/rect.height*100).toFixed(1);
+    artSection.style.setProperty('--mx',x+'%');
+    artSection.style.setProperty('--my',y+'%');
+  });
+}
+
+/* ═══ Preloader: tick 0→100%, hold tagline, logo bursts to fill screen, reveal, then hero slogan fades in ═══ */
+(function(){
+  const pctEl=document.getElementById('prePct');
+  const tagEl=document.getElementById('preTag');
+  const preEl=document.getElementById('pre');
+  const logoEl=preEl.querySelector('.pre-logo');
+  const infoEl=preEl.querySelector('.pre-info');
+  const lineEl=preEl.querySelector('.pre-line');
+  const start=performance.now(),dur=1500;
+  function tick(now){
+    const p=Math.min(1,(now-start)/dur);
+    pctEl.textContent=Math.round(p*100)+'%';
+    if(p<1){requestAnimationFrame(tick);}
+    else{
+      tagEl.classList.add('show');
+      setTimeout(()=>{
+        logoEl.classList.add('zoomOut');
+        infoEl.classList.add('fadeOut');
+        lineEl.classList.add('fadeOut');
+      },2000);
+      setTimeout(()=>{preEl.classList.add('done');},3050);
+      setTimeout(()=>{document.getElementById('heroTag').classList.add('show');},4550);
+    }
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
